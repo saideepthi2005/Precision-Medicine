@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Precision Medicine Advisor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-image: url('https://i.postimg.cc/vBdv0s7v/backgroung-image.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-position: center;
+      backdrop-filter: blur(4px);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: rgba(0, 123, 255, 0.8);
+      color: white;
+      padding: 30px 0;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    .container {
+      max-width: 960px;
+      margin: 40px auto;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      animation: fadeInUp 1s ease;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    label {
+      font-weight: 600;
+      color: #333;
+      display: block;
+      margin-top: 16px;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 24px;
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(to right, #ff6a00, #ee0979);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+    button:hover {
+      transform: scale(1.03);
+      background: linear-gradient(to right, #ee0979, #ff6a00);
+    }
+    .dropdown-hover {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+    .dropdown-hover-content {
+      display: none;
+      position: absolute;
+      background-color: #fff;
+      min-width: 100%;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      padding: 12px;
+      z-index: 1;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    .dropdown-hover:hover .dropdown-hover-content {
+      display: block;
+    }
+    .dropdown-hover-content label {
+      display: block;
+      margin: 6px 0;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .risk-box {
+      background: #ffffffee;
+      padding: 20px;
+      margin-top: 20px;
+      border-left: 6px solid #007BFF;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      transition: 0.3s ease;
+    }
+    .risk-box:hover {
+      transform: scale(1.01);
+    }
+    .risk-box h3 {
+      color: #007BFF;
+      margin-bottom: 10px;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 0;
+    }
+    footer {
+      text-align: center;
+      margin-top: auto;
+      padding: 20px;
+      background: rgba(240, 240, 240, 0.9);
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+<header> 🫀Precision Medicine Advisor</header>
+<div class="container">
+  <label>Age:</label>
+  <input type="number" id="age" placeholder="e.g. 65">
+
+  <label>Gender:</label>
+  <select id="gender">
+    <option value="">Select Gender</option>
+    <option value="male">Male</option>
+    <option value="female">Female</option>
+  </select>
+
+  <label>Symptoms:</label>
+  <div class="dropdown-hover">
+    <input type="text" id="symptoms" placeholder="Click here to view options" readonly>
+    <div class="dropdown-hover-content" id="symptoms-options">
+      <label><input type="checkbox" value="chest pain"> Chest Pain</label>
+      <label><input type="checkbox" value="fatigue"> Fatigue</label>
+      <label><input type="checkbox" value="shortness of breath"> Shortness of Breath</label>
+      <label><input type="checkbox" value="irregular heartbeat"> Irregular Heartbeat</label>
+      <label><input type="checkbox" value="chest tightness"> Chest Tightness</label>
+    </div>
+  </div>
+
+  <label>Medical History:</label>
+  <div class="dropdown-hover">
+    <input type="text" id="history" placeholder="Click here to view options" readonly>
+    <div class="dropdown-hover-content" id="history-options">
+      <label><input type="checkbox" value="hypertension"> Hypertension</label>
+      <label><input type="checkbox" value="diabetes"> Diabetes</label>
+      <label><input type="checkbox" value="high cholesterol"> High Cholesterol</label>
+      <label><input type="checkbox" value="asthma"> Asthma</label>
+      <label><input type="checkbox" value="heart disease"> Heart Disease</label>
+      <label><input type="checkbox" value="None"> None </label>
+    </div>
+  </div>
+
+  <label>Lifestyle:</label>
+  <input type="text" id="lifestyle" placeholder="e.g. smoker, alcohol">
+
+  <label>Genetic Markers:</label>
+  <div class="dropdown-hover">
+    <input type="text" id="genetics" placeholder="Click here to view options" readonly>
+    <div class="dropdown-hover-content" id="genetics-options">
+      <label><input type="checkbox" value="BRCA1"> BRCA1</label>
+      <label><input type="checkbox" value="HER2"> HER2</label>
+      <label><input type="checkbox" value="TP53"> TP53</label>
+      <label><input type="checkbox" value="ATM"> ATM</label>
+    </div>
+  </div>
+
+  <button onclick="getRecommendation()">Get Recommendation</button>
+  <div id="output"></div>
+</div>
+<footer>
+  &copy; 2025 Precision Medicine Advisor. Built with ❤ for better health.
+</footer>
+
+<script>
+  const bindDropdown = (inputId) => {
+    const input = document.getElementById(inputId);
+    const checkboxes = document.querySelectorAll(`#${inputId}-options input[type="checkbox"]`);
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        const selected = Array.from(checkboxes)
+          .filter(c => c.checked)
+          .map(c => c.value)
+          .join(', ');
+        input.value = selected;
+      });
+    });
+  };
+  ['symptoms', 'history', 'genetics'].forEach(bindDropdown);
+
+  async function getRecommendation() {
+    const data = {
+      age: document.getElementById('age').value.trim(),
+      gender: document.getElementById('gender').value.trim(),
+      symptoms: document.getElementById('symptoms').value.trim(),
+      history: document.getElementById('history').value.trim(),
+      lifestyle: document.getElementById('lifestyle').value.trim(),
+      genetics: document.getElementById('genetics').value.trim()
+    };
+
+    for (const key in data) {
+      if (!data[key]) {
+        alert(`Please enter the field: ${key.charAt(0).toUpperCase() + key.slice(1)}`);
+        return;
+      }
+    }
+
+    try {
+      const response = await fetch('/recommend', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      const result = await response.json();
+      const output = document.getElementById('output');
+      output.innerHTML = '';
+
+      if (result.error) {
+        output.innerHTML = `<p style="color:red;">Error: ${result.error}</p>`;
+        return;
+      }
+
+      output.innerHTML = `<h2>Total Risks Detected: ${result.total_risks_detected}</h2>`;
+
+      result.results.forEach(risk => {
+        const box = document.createElement('div');
+        box.className = 'risk-box';
+
+        box.innerHTML = `
+          <h3>🧠 ${risk.risk}</h3>
+          <p><strong>Status:</strong> ${risk.status}</p>
+          <p><strong>Reason:</strong> ${risk.reason}</p>
+        `;
+
+        if (risk.pills?.length) {
+          box.innerHTML += `<p><strong>💊 Medicines:</strong></p><ul>` +
+            risk.pills.map(p => `<li><strong>${p.pill}:</strong> ${p.desc} — ${p.dosage}<br><em>Frequency:</em> ${p.frequency || 'N/A'}<br><em>Time:</em> ${p.times?.join(', ') || 'N/A'}</li>`).join('') +
+            `</ul>`;
+        }
+
+        if (risk.tests?.length) {
+          box.innerHTML += `<p><strong>🧪 Tests:</strong></p><ul>` +
+            risk.tests.map(t => `<li><strong>${t.pill}:</strong> ${t.desc} — ${t.dosage}</li>`).join('') +
+            `</ul>`;
+        }
+
+        if (risk.plans?.length) {
+          box.innerHTML += `<p><strong>📝 Precautions / Plans:</strong></p><ul>` +
+            risk.plans.map(pl => `<li><strong>${pl.pill}:</strong> ${pl.desc} — ${pl.dosage}</li>`).join('') +
+            `</ul>`;
+        }
+
+        if (risk.consults?.length) {
+          box.innerHTML += `<p><strong>👨‍⚕ Doctor Consults:</strong></p><ul>` +
+            risk.consults.map(c => `<li><strong>${c.pill}:</strong> ${c.desc} — ${c.dosage}</li>`).join('') +
+            `</ul>`;
+        }
+
+        output.appendChild(box);
+      });
+    } catch (err) {
+      document.getElementById('output').innerHTML = `<p style="color:red;">Failed to get recommendation. Please try again.</p>`;
+    }
+  }
+</script>
+</body>
+</html>
